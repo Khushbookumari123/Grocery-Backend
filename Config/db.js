@@ -2,11 +2,16 @@ const { Sequelize } = require('sequelize');
 const fs = require('fs');
 const path = require('path');
 
-const sequelize = new Sequelize('blinkit', 'root', 'root', {
-  host: 'localhost',
-  dialect: 'mysql',
-  logging: false,
-});
+const sequelize = process.env.DATABASE_URL
+  ? new Sequelize(process.env.DATABASE_URL, {
+      dialect: 'mysql',
+      logging: false,
+    })
+  : new Sequelize('blinkit', 'root', 'root', {
+      host: 'localhost',
+      dialect: 'mysql',
+      logging: false,
+    });
 
 const initialize = async () => {
   try {
